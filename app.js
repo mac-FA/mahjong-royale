@@ -1,9 +1,45 @@
 "use strict";
 
+const DOT_SERIES = [
+  ["pearl", "●", "Perle"],
+  ["ring", "○", "Ring"],
+  ["target", "◉", "Ziel"],
+  ["double", "◎", "Doppel"],
+  ["dotted", "◌", "Kranz"],
+  ["half-left", "◐", "Halb"],
+  ["half-right", "◑", "Spiegel"],
+  ["quarter", "◒", "Bogen"],
+  ["diamond", "◈", "Diamant"],
+];
+
+const BAMBOO_SERIES = [
+  ["stalk", "竹", "Bambus"],
+  ["leaf", "葉", "Blatt"],
+  ["branch", "枝", "Ast"],
+  ["shoot", "笋", "Spross"],
+  ["grove", "林", "Hain"],
+  ["forest", "森", "Wald"],
+  ["vine", "藤", "Ranke"],
+  ["node", "節", "Knoten"],
+  ["sprout", "苗", "Keim"],
+];
+
+const CHARACTER_SERIES = [
+  ["sun", "日", "Sonne"],
+  ["moon", "月", "Mond"],
+  ["star", "星", "Stern"],
+  ["mountain", "山", "Berg"],
+  ["river", "川", "Fluss"],
+  ["fire", "火", "Feuer"],
+  ["water", "水", "Wasser"],
+  ["earth", "土", "Erde"],
+  ["gold", "金", "Gold"],
+];
+
 const TILE_TYPES = [
-  ...range(1, 9).map((n) => tile(`dots-${n}`, "dots", `${n}`, "●", `Kreis ${n}`)),
-  ...range(1, 9).map((n) => tile(`bamboo-${n}`, "bamboo", `${n}`, n === 1 ? "𑁍" : "▮", `Bambus ${n}`)),
-  ...range(1, 9).map((n) => tile(`character-${n}`, "character", `${n}`, "萬", `Zeichen ${n}`)),
+  ...DOT_SERIES.map(([key, glyph, name]) => tile(`dots-${key}`, "dots", "K", glyph, name)),
+  ...BAMBOO_SERIES.map(([key, glyph, name]) => tile(`bamboo-${key}`, "bamboo", "B", glyph, name)),
+  ...CHARACTER_SERIES.map(([key, glyph, name]) => tile(`character-${key}`, "character", "Z", glyph, name)),
   tile("east", "wind", "O", "東", "Ost"),
   tile("south", "wind", "S", "南", "Süd"),
   tile("west", "wind", "W", "西", "West"),
@@ -673,12 +709,8 @@ function tile(key, suit, mark, glyph, shortName, matchKey = key) {
     glyph,
     shortName,
     matchKey,
-    name: `${shortName} ${mark}`.trim(),
+    name: shortName,
   };
-}
-
-function range(start, end) {
-  return Array.from({ length: end - start + 1 }, (_, index) => start + index);
 }
 
 function shuffle(items) {
