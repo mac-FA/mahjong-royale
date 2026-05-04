@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>Mahjong Royale</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">東</span>
+          <div>
+            <h1>Mahjong Royale</h1>
+            <p id="modeLabel">Solitaire</p>
+          </div>
+        </div>
+
+        <section class="stats" aria-label="Spielstand">
+          <div>
+            <span>Rest</span>
+            <strong id="remainingCount">0</strong>
+          </div>
+          <div>
+            <span>Züge</span>
+            <strong id="moveCount">0</strong>
+          </div>
+          <div>
+            <span>Zeit</span>
+            <strong id="timer">00:00</strong>
+          </div>
+          <div>
+            <span>Offen</span>
+            <strong id="openPairs">0</strong>
+          </div>
+        </section>
+      </header>
+
+      <main class="workspace">
+        <aside class="panel" aria-label="Einstellungen">
+          <div class="field">
+            <label for="modeSelect">Modus</label>
+            <select id="modeSelect">
+              <option value="solitaire">Solitaire</option>
+              <option value="rivers">Shisen-Sho</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="layoutSelect">Variante</label>
+            <select id="layoutSelect"></select>
+          </div>
+
+          <div class="field">
+            <label for="themeSelect">Kontrast</label>
+            <select id="themeSelect">
+              <option value="jade">Jade</option>
+              <option value="ink">Nacht</option>
+              <option value="paper">Papier</option>
+              <option value="high">Maximal</option>
+            </select>
+          </div>
+
+          <div class="toggle-row">
+            <label for="largeTiles">Große Steine</label>
+            <input id="largeTiles" type="checkbox" checked>
+          </div>
+
+          <div class="actions" aria-label="Spielaktionen">
+            <button id="newGameBtn" type="button" title="Neues Spiel" aria-label="Neues Spiel">↻</button>
+            <button id="undoBtn" type="button" title="Undo" aria-label="Undo">↶</button>
+            <button id="hintBtn" type="button" title="Hinweis" aria-label="Hinweis">◆</button>
+            <button id="shuffleBtn" type="button" title="Mischen" aria-label="Mischen">⇄</button>
+          </div>
+        </aside>
+
+        <section class="table-wrap" aria-label="Spielfeld">
+          <div class="notice" id="notice" role="status" aria-live="polite"></div>
+          <div class="board-shell">
+            <div id="board" class="board" aria-label="Mahjong-Brett"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
